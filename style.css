@@ -625,6 +625,8 @@ html:not(.js) .engagements li { color: #dcdcde; }
   max-width: 13ch; margin-bottom: 1.3rem; color: var(--blanc);
   font-size: clamp(2.9rem, 1.5rem + 4.4vw, 6.2rem); font-weight: 850; font-stretch: 90%; line-height: .92; text-transform: uppercase; letter-spacing: -.01em;
 }
+/* un seul mot très long (Personnalisation) : il doit tenir sur la largeur de l’écran */
+.service-tete h1.titre-long { max-width: none; font-size: min(clamp(2.9rem, 1.5rem + 4.4vw, 6.2rem), 10.4vw); }
 .service-tete .chapo { margin-bottom: .9rem; }
 .service-tete .chapo + p { color: #c9c9cc; }
 .service-tete--court { min-height: clamp(22rem, 54svh, 32rem); }
