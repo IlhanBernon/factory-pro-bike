@@ -767,6 +767,8 @@ html:not(.js) .engagements li { color: #dcdcde; }
 .teinte .echelle .vise i { background: var(--blanc); }
 .echelle b { display: block; font-family: var(--titre); font-weight: 850; font-stretch: 80%; font-size: clamp(1.6rem, 3vw, 3.2rem); line-height: 1; letter-spacing: -.02em; }
 .echelle + p { margin-top: 1.6rem; }
+/* le micron : un dixième de la barre du centième, jamais moins de 2 px pour rester visible */
+.echelle .micron i { min-width: 2px; }
 @media (max-width: 759px) { .echelle { --c: 5vw; } .echelle li { gap: .8rem; } .echelle span { font-size: .98rem; line-height: 1.3; } }
 
 
