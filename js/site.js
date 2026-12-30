@@ -87,7 +87,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && racine.classList.contains('menu-ouvert')) menu(false, true); });
     window.matchMedia('(min-width: 1100px)').addEventListener('change', function (e) { if (e.matches) menu(false); });
     window.addEventListener('pageshow', function (e) { if (e.persisted) menu(false); });
-    /* un lien du menu (une page, ou « Contact et devis ») ferme le menu tout de suite : on voit où l’on arrive */
+    /* un lien du menu (une page, ou « Prendre contact ») ferme le menu tout de suite : on voit où l’on arrive */
     $$('#menu a').forEach(function (a) {
       a.addEventListener('click', function () { if (racine.classList.contains('menu-ouvert')) menu(false); });
     });
@@ -210,7 +210,7 @@
     var douceur = 'cubic-bezier(.16, 1, .3, 1)';
     var arrivee = function () {
       if (!contact.animate) return;
-      var morceaux = [$('.contact-tete', contact)].concat($$('#devis > :not(.cache)', contact)).filter(function (el) { return el && !el.hidden; });
+      var morceaux = [$('.contact-tete', contact)].concat($$('#demande > :not(.cache)', contact)).filter(function (el) { return el && !el.hidden; });
       morceaux.forEach(function (el, i) {
         el.animate({ opacity: [0, 1], transform: ['translateY(1.6rem)', 'none'] }, { duration: 750, delay: i * 55, easing: douceur, fill: 'backwards' });
       });
@@ -470,8 +470,8 @@
     premiere.observe(toile); window.addEventListener('resize', dessiner); police.then(dessiner); dessiner();
   }
 
-  /* ---------- Formulaire de devis ---------- */
-  var form = $('#devis');
+  /* ---------- Formulaire de contact ---------- */
+  var form = $('#demande');
   if (form) {
     var prestation = $('#f-prestation'), blocSusp = $('.pour-suspension'), retour = $('.retour', form), besoin = $('#f-besoin');
     var params = new URLSearchParams(location.search);
@@ -501,7 +501,7 @@
       var ajouter = function (n, k) { if (val(k)) l.push(n + ' : ' + val(k)); };
       ajouter('Nom', 'nom'); ajouter('Téléphone', 'telephone'); ajouter('Email', 'email'); ajouter('Prestation', 'prestation'); ajouter('Moto', 'moto');
       if (!blocSusp.hidden) { ajouter('Poids équipé', 'poids'); ajouter('Niveau', 'niveau'); ajouter('Terrain', 'terrain'); }
-      l.push('', val('besoin')); return { sujet: 'Demande de devis : ' + (val('prestation') || 'moto'), corps: l.join('\n') };
+      l.push('', val('besoin')); return { sujet: 'Demande de contact : ' + (val('prestation') || 'moto'), corps: l.join('\n') };
     };
     var dire = function (t, ok) { retour.textContent = t; retour.classList.toggle('ok', !!ok); };
     var envoi = form.getAttribute('data-envoi'), bouton = $('button[type="submit"]', form), enCours = false;
