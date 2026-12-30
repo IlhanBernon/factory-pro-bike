@@ -680,6 +680,11 @@ html:not(.js) .engagements li { color: #dcdcde; }
   overflow: hidden;
 }
 .prestations li:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
+/* une carte peut être mise en large à la main ; la règle automatique de la dernière carte se retire alors */
+.prestations li.large { grid-column: 1 / -1; min-height: 0; }
+.prestations:has(> li.large) li:last-child:nth-child(odd):not(.large) { grid-column: auto; min-height: 14rem; }
+.prix .appel-note { font-size: .5em; vertical-align: .9em; margin-left: .08em; }
+.prestations .note { font-size: .85rem; line-height: 1.4; margin-top: -.25rem; }
 .prestations h3 {
   font-size: clamp(1.45rem, 1.05rem + 1vw, 2.1rem); font-weight: 850; font-stretch: 90%; line-height: 1; text-transform: uppercase;
 }
