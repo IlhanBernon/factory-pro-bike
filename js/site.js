@@ -429,10 +429,10 @@
       if (sag > 45) { titre = 'La moto s’affaisse trop'; texte = 'Enfoncement d’environ ' + Math.round(sag) + ' mm avec le pilote. Ajoutez de la précharge ; si cela ne suffit pas, c’est le ressort qu’il faut changer.'; }
       else if (sag < 28) { titre = 'La moto est perchée'; texte = 'Enfoncement d’environ ' + Math.round(sag) + ' mm seulement. La roue ne peut plus descendre dans les creux : retirez de la précharge.'; }
       else if (zd < .34) { titre = 'Elle rebondit'; texte = 'Après la bosse, la moto remonte et redescend plusieurs fois. La détente est trop ouverte : fermez-la de quelques clics.'; }
-      else if (zd > 1.1) { titre = 'Elle reste tassée'; texte = 'La suspension n’a pas fini de remonter quand la bosse suivante arrive. La détente est trop fermée : ouvrez-la de quelques clics.'; }
+      else if (zd > 1.1) { titre = 'Elle reste tassée'; texte = 'Les suspensions n’ont pas fini de remonter quand la bosse suivante arrive. La détente est trop fermée : ouvrez-la de quelques clics.'; }
       else if (cp < 5) { titre = 'Elle tape'; texte = 'Le choc passe directement au pilote. La compression est trop fermée : ouvrez-la de quelques clics.'; }
-      else if (cp > 16) { titre = 'Elle plonge'; texte = 'La suspension encaisse trop vite et arrive en butée au freinage. La compression est trop ouverte : fermez-la.'; }
-      else { titre = 'Bien réglée'; texte = 'La suspension absorbe la bosse, remonte une fois et se pose. Enfoncement d’environ ' + Math.round(sag) + ' mm avec le pilote.'; }
+      else if (cp > 16) { titre = 'Elle plonge'; texte = 'Les suspensions encaissent trop vite et arrivent en butée au freinage. La compression est trop ouverte : fermez-la.'; }
+      else { titre = 'Bien réglée'; texte = 'Les suspensions absorbent la bosse, remontent une fois et se posent. Enfoncement d’environ ' + Math.round(sag) + ' mm avec le pilote.'; }
       $('.verdict strong', banc).textContent = titre; $('.verdict span', banc).textContent = texte;
     };
     var dessiner = function () {
