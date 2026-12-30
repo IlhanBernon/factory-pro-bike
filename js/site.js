@@ -85,7 +85,7 @@
     };
     burger.addEventListener('click', function () { menu(burger.getAttribute('aria-expanded') !== 'true'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && racine.classList.contains('menu-ouvert')) menu(false, true); });
-    window.matchMedia('(min-width: 1100px)').addEventListener('change', function (e) { if (e.matches) menu(false); });
+    window.matchMedia('(min-width: 1240px)').addEventListener('change', function (e) { if (e.matches) menu(false); });
     window.addEventListener('pageshow', function (e) { if (e.persisted) menu(false); });
     /* un lien du menu (une page, ou « Prendre contact ») ferme le menu tout de suite : on voit où l’on arrive */
     $$('#menu a').forEach(function (a) {
