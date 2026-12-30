@@ -683,6 +683,8 @@ html:not(.js) .engagements li { color: #dcdcde; }
 /* une carte peut être mise en large à la main ; la règle automatique de la dernière carte se retire alors */
 .prestations li.large { grid-column: 1 / -1; min-height: 0; }
 .prestations:has(> li.large) li:last-child:nth-child(odd):not(.large) { grid-column: auto; min-height: 14rem; }
+/* cartes sans prix (page Entretien) : plus basses, sans espace réservé au prix */
+.prestations--sans-prix li { min-height: 0; }
 .prix .appel-note { font-size: .5em; vertical-align: .9em; margin-left: .08em; }
 .prestations .note { font-size: .85rem; line-height: 1.4; margin-top: -.25rem; }
 .prestations h3 {
