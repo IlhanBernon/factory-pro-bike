@@ -891,6 +891,20 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 36px; border-radius
 .legal li + li { margin-top: .3rem; }
 .manque { background: var(--or); padding: 0 .3em; }
 
+/* ---------- Déroulé d’une préparation (page Suspensions) ---------- */
+.deroule { counter-reset: none; border-top: 1px solid var(--filet); }
+.deroule li {
+  display: grid; grid-template-columns: clamp(4.5rem, 9vw, 8rem) minmax(0, 18rem) minmax(0, 1fr); gap: .5rem clamp(1rem, 3vw, 3rem);
+  align-items: baseline; padding-block: clamp(1.3rem, 2.4vw, 2rem); border-bottom: 1px solid var(--filet);
+}
+.deroule-num { font-family: var(--titre); font-style: italic; font-weight: 850; font-size: clamp(2.4rem, 1.6rem + 2.4vw, 4.2rem); line-height: .9; letter-spacing: -.03em; color: var(--or); }
+.deroule h3 { font-size: clamp(1.3rem, 1rem + .9vw, 1.9rem); line-height: 1.05; text-transform: uppercase; }
+.deroule p { color: #c9c9cc; max-width: 62ch; }
+@media (max-width: 899px) {
+  .deroule li { grid-template-columns: clamp(3.6rem, 14vw, 5rem) minmax(0, 1fr); }
+  .deroule p { grid-column: 2; }
+}
+
 /* ---------- Page 404 ---------- */
 .introuvable { display: grid; align-items: center; min-height: calc(100svh - var(--entete)); padding-block: clamp(2.5rem, 6vw, 5rem); overflow: clip; }
 .introuvable-grille { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
